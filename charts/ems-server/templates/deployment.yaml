@@ -118,10 +118,11 @@ spec:
               valueFrom:
                 fieldRef:
                   fieldPath: status.podIP
-          {{- with .Values.existingSecret }}
+          {{- with (.Values.existingSecret | default "") }}
           envFrom:
             - secretRef:
-                name: {{ . }}
+                name: {{ . | quote }}
+#                optional: true
           {{- end }}
           ports:
             {{- range .Values.ports }}
