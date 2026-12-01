@@ -118,11 +118,29 @@ spec:
               valueFrom:
                 fieldRef:
                   fieldPath: status.podIP
-          {{- with (.Values.existingSecret | default "") }}
+            #
+            # Environment variables from secrets - Import selected keys
+            #
+            {{- range $secret := .Values.secrets }}
+              {{- if not $secret.importAll }}
+                {{- range $env, $key := $secret.keys }}
+            - name: {{ $env | quote }}
+              valueFrom:
+                secretKeyRef:
+                  name: {{ $secret.name | quote }}
+                  key: {{ $key | quote }}
+                {{- end }}
+              {{- end }}
+            {{- end }}
+          #
+          # Environment variables from secrets - Import all keys
+          #
           envFrom:
+          {{- range $secret := .Values.secrets }}
+            {{- if $secret.importAll }}
             - secretRef:
-                name: {{ . | quote }}
-#                optional: true
+                name: {{ $secret.name | quote }}
+            {{- end }}
           {{- end }}
           ports:
             {{- range .Values.ports }}

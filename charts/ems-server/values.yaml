@@ -55,8 +55,8 @@ podAnnotations: {}
 vault:
   enabled: false
 
-# Name of a Secret whose keys are loaded as environment variables
-existingSecret: ""
+# Names of Secrets whose keys are loaded as environment variables
+secrets: {}
 
 podSecurityContext: {}
   # fsGroup: 2000
