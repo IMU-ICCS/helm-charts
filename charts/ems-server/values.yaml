@@ -138,7 +138,7 @@ broker_port: '5672'
 broker_username: ''
 broker_password: ''
 
-hostFiles:
+hostFiles: []
 #  - enabled: true
 #    volumeName: host-share
 #    hostPath:
@@ -146,12 +146,12 @@ hostFiles:
 #      type: Directory
 #    mountPath: /opt/ems-server/models/model.yml     # mount point inside container
 #    subPath: model.yml                              # subPath for mounting a single file (optional)
-  - enabled: true
-    volumeName: host-share-2
-    hostPath:
-      path: /mnt/host                               # path inside Kind node (mounted dir)
-      type: Directory
-    mountPath: /opt/ems-server/models
+#  - enabled: true
+#    volumeName: host-share-2
+#    hostPath:
+#      path: /mnt/host                               # path inside Kind node (mounted dir)
+#      type: Directory
+#    mountPath: /opt/ems-server/models
 
 env:
   #
